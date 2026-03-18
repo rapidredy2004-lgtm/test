@@ -95,12 +95,16 @@
 
         <div class="action-group">
             <h3>📤 Share</h3>
-            <button class="btn-teal" onclick="sendAction('share', { text: 'Check out this awesome app! 🚀', subject: 'Sharing from WebView' })">Share Text</button>
+            <input id="shareText" type="text" placeholder="Text to share" value="Check out this awesome app! 🚀" style="width:100%;padding:10px;margin:4px 0;border-radius:6px;border:1px solid #333;background:#111;color:#fff;font-size:14px;">
+            <input id="shareSubject" type="text" placeholder="Subject (optional)" value="Sharing from WebView" style="width:100%;padding:10px;margin:4px 0;border-radius:6px;border:1px solid #333;background:#111;color:#fff;font-size:14px;">
+            <button class="btn-teal" onclick="sendAction('share', { text: document.getElementById('shareText').value, subject: document.getElementById('shareSubject').value })">Share Text</button>
         </div>
 
         <div class="action-group">
             <h3>🎬 Rewarded Ad</h3>
-            <button class="btn-orange" onclick="sendAction('show_rewarded_ad', null)">Show Rewarded Ad</button>
+            <input id="userId" type="text" placeholder="User ID (optional)" value="10234" style="width:100%;padding:10px;margin:4px 0;border-radius:6px;border:1px solid #333;background:#111;color:#fff;font-size:14px;">
+            <input id="customData" type="text" placeholder="Custom Data / Episode ID" value="episode_99" style="width:100%;padding:10px;margin:4px 0;border-radius:6px;border:1px solid #333;background:#111;color:#fff;font-size:14px;">
+            <button class="btn-orange" onclick="sendAction('show_rewarded_ad', { userId: document.getElementById('userId').value, customData: document.getElementById('customData').value })">Show Rewarded Ad</button>
         </div>
 
         <div class="action-group">
